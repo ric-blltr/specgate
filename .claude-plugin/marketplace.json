@@ -1,0 +1,11 @@
+{
+  "name": "specgate",
+  "owner": { "name": "ric-blltr" },
+  "plugins": [
+    {
+      "name": "specgate",
+      "source": "./plugins/specgate",
+      "description": "Spec-driven development with review gates and file-based memory for Claude Code, in three cost profiles."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+## MEDIUM profile — review only risky steps, medium token cost
+
+For people who do not program but want to spend less, or for medium features with few delicate parts.
+
+- A single context writes the code (no author subagent per step), unless a step is large.
+- **Step review only on risky steps:** database, permissions and authentication, money or calculations, code used by everything else. CI covers the others.
+- The plan marks every step `risk: high | low`. The human approves this classification too.
+- `final-reviewer` always, one round.
+- Tests before code, green CI, `/specgate:smoke-checklist`.
+- The savings come from step review, the most expensive item in HIGH.

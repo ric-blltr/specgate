@@ -1,0 +1,4 @@
+# One filename pattern per line. Claude will not edit these files.
+.env
+.env.*
+schema.sql
