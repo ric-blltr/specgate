@@ -101,6 +101,8 @@ Database changes do not travel with the code. They are written in `docs/runbooks
 
 **Protected files.** List them in `.claude/protected-files.txt`, one pattern per line. A pattern without `/` matches the file name in any folder (`.env.*`, `schema.sql`). A pattern with `/` matches the path from the project root (`src/types/database.ts` protects only that file, not every `database.ts`); `*` stays inside a folder, `**` crosses folders.
 
+**What it does not cover.** The hook stops edits made with Claude's file tools (Edit, Write, MultiEdit, notebook edits). It does **not** stop a terminal command that rewrites a file (`sed -i`, `echo > file`, a script). It is a safety net against accidents, not a lock: keep real secrets out of the repository and out of Claude's reach.
+
 **Lint hook.** It checks only the changed files that still exist, skips silently when ESLint is not installed, and blocks only on real lint errors (set another linter in `.claude/lint-cmd`).
 
 ## Multi-agent and continuity between sessions

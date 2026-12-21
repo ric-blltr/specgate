@@ -25,6 +25,8 @@ const root = path.resolve(process.env.CLAUDE_PROJECT_DIR || data.cwd || process.
 const abs = path.resolve(root, target.replace(/\\/g, '/'));
 const rel = path.relative(root, abs).split(path.sep).join('/');
 const name = path.basename(abs);
+const outside = rel === '..' || rel.startsWith('../') || path.isAbsolute(rel);
+const shown = outside ? abs : rel; // a file outside the project: show its real path, not ../../..
 
 const listFile = path.join(root, '.claude', 'protected-files.txt');
 let patterns = ['.env', '.env.*', 'schema.sql'];
@@ -49,10 +51,10 @@ const toRegExp = (glob) => {
 
 for (const raw of patterns) {
   const p = raw.replace(/\\/g, '/').replace(/^\.\//, '');
-  const hit = p.includes('/') ? toRegExp(p).test(rel) : toRegExp(p).test(name);
+  const hit = p.includes('/') ? !outside && toRegExp(p).test(rel) : toRegExp(p).test(name);
   if (hit) {
     console.error(
-      `Protected file (${rel}): do not edit it. Ask the human and describe the change in docs/runbooks.md.`
+      `Protected file (${shown}): do not edit it. Ask the human and describe the change in docs/runbooks.md.`
     );
     process.exit(2);
   }

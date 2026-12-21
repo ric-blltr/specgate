@@ -1,6 +1,6 @@
 {
   "name": "specgate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "end-session, resume and smoke-checklist skills; step and final reviewers; hooks that protect files. Requires the Superpowers plugin.",
   "license": "MIT"
 }
