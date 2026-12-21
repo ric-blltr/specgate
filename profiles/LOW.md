@@ -8,5 +8,5 @@
 - Green CI is required before merging.
 - Short spec (half a page), plan in a single file.
 - `/specgate:smoke-checklist` optional.
-- For steps touching the database, permissions or money, still ask `step-reviewer` for a second read (cheap on a small model).
+- For steps touching the database, permissions or money, still ask `step-reviewer` for a second read (a mid-tier model keeps it cheap).
 - Keep sessions short, since every message rereads the context: after each approved step suggest `/clear` or `/compact` (update "Resume here" first). See "Context hygiene" in `CLAUDE.md`.

@@ -6,14 +6,14 @@ A way of building software with an AI for the **client who does not program**: y
 
 It ships as a Claude Code plugin, a project template, and **three cost profiles** (HIGH, MEDIUM, LOW) so you can trade review depth for tokens.
 
-> **Requirement:** specgate builds on the [Superpowers](https://github.com/obra/superpowers) plugin (interview, spec, plan, subagents, review). It is not bundled here: install it separately and respect its license.
+> **Requirements:** specgate builds on the [Superpowers](https://github.com/obra/superpowers) plugin (interview, spec, plan, subagents, review). It is not bundled here: install it separately and respect its license. The two hooks run on **Node.js** (any recent version, on Windows, macOS and Linux), so Node must be on your PATH. Without it the hooks show an error instead of protecting you: check that `node --version` works. `scripts/check-deploy.sh` is a bash script: on Windows run it from Git Bash.
 
 ## The idea in four points
 
 1. **Ask for an outcome, not code.** You say what you want and why. Claude interviews you, proposes two or three approaches and writes a spec you approve.
 2. **Every change goes through a plan and a reviewer.** The plan splits the work into small steps. A separate reviewer checks each step before the next; a last reviewer looks at everything together.
 3. **The project remembers for you.** Rules, state, log, guides and procedures live in files. Any new session restarts from them.
-4. **Irreversible actions stay human.** Database changes, merging to the main branch and going live are decided and run by a person. After each release an automatic check verifies the site.
+4. **Irreversible actions need your explicit yes.** Database changes are written down and run by you; Claude merges into the main branch only after your yes; the final Redeploy is yours. After each release an automatic check verifies the site.
 
 > You are the client; Claude is the analyst, the developer and the reviewer. Everything goes through written documents, so you can check and resume at any time.
 
@@ -87,7 +87,7 @@ Checks are automatic; going live is not. GitHub verifies every pull request, but
 
 | Check | When it fires | Who runs it | What it blocks |
 | --- | --- | --- | --- |
-| `protect-files` hook | On every file edit during the session | Claude Code, automatically | Edits to `.env`, `schema.sql` and other protected files |
+| `protect-files` hook | On every file edit during the session | Claude Code, automatically | Edits to `.env`, `schema.sql` and other protected files, by name or by path (see below). It covers Edit, Write, MultiEdit and notebook edits, **not** shell commands such as `sed -i`: it is a safety net, not a vault |
 | `lint-changed` hook | At the end of a turn | Claude Code, automatically | Lint errors in touched files |
 | type-check, lint, tests | Before every important commit | Claude | Type errors and broken tests |
 | CI (`.github/workflows/ci.yml`) | On every push and pull request to `main` | GitHub Actions | The merge, until types, lint, tests and build are green |
@@ -98,6 +98,10 @@ Checks are automatic; going live is not. GitHub verifies every pull request, but
 **Path of a change:** work branch → pull request → green CI → your yes → merge into `main` → Redeploy → site check → docs update.
 
 Database changes do not travel with the code. They are written in `docs/runbooks.md` as numbered files and you run them. The app tolerates missing tables and shows "not active yet" instead of breaking.
+
+**Protected files.** List them in `.claude/protected-files.txt`, one pattern per line. A pattern without `/` matches the file name in any folder (`.env.*`, `schema.sql`). A pattern with `/` matches the path from the project root (`src/types/database.ts` protects only that file, not every `database.ts`); `*` stays inside a folder, `**` crosses folders.
+
+**Lint hook.** It checks only the changed files that still exist, skips silently when ESLint is not installed, and blocks only on real lint errors (set another linter in `.claude/lint-cmd`).
 
 ## Multi-agent and continuity between sessions
 
@@ -134,7 +138,7 @@ Every message rereads the whole context, so long sessions cost more. Because sta
 plugins/specgate/                 the plugin
   skills/   end-session, resume, smoke-checklist
   agents/   step-reviewer, final-reviewer
-  hooks/    protect-files, lint-changed
+  hooks/    protect-files.mjs, lint-changed.mjs (Node)
 profiles/                         HIGH, MEDIUM, LOW and comparison
 template/                         empty project to copy
   CLAUDE.md, PROJECT_LOG.md, docs/, scripts/, .claude/, .github/workflows/ci.yml

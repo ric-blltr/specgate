@@ -1,7 +1,7 @@
 ---
 name: step-reviewer
 description: Independent reviewer of a single plan step. Gives two verdicts: does it follow the spec? is it well made? Use after each step in the HIGH profile, and after risky steps in the MEDIUM profile.
-model: haiku
+model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
 

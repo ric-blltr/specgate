@@ -1,4 +1,6 @@
-# One filename pattern per line. Claude will not edit these files.
+# One pattern per line. Claude will not edit these files.
+# No "/" = file name in any folder. With "/" = path from the project root. * = inside a folder, ** = across folders.
 .env
 .env.*
 schema.sql
+# src/types/database.ts
