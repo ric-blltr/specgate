@@ -9,3 +9,4 @@
 - Short spec (half a page), plan in a single file.
 - `/specgate:smoke-checklist` optional.
 - For steps touching the database, permissions or money, still ask `step-reviewer` for a second read (cheap on a small model).
+- Keep sessions short, since every message rereads the context: after each approved step suggest `/clear` or `/compact` (update "Resume here" first). See "Context hygiene" in `CLAUDE.md`.

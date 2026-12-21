@@ -18,6 +18,14 @@ The person working with you is <non-technical / a developer>. Answer in <plain E
 - No secrets in code or in repository files.
 - Every decision taken on the human's behalf is written as a "Ruling", with the cost if it is wrong.
 
+## Context hygiene (saves tokens)
+Long sessions cost more: the whole context is read again at every message. You cannot run `/clear` or `/compact` yourself, so **suggest them** to the human at the right moment and never decide for them.
+- **Task finished:** run `/specgate:end-session` first, then suggest `/clear` before the next task. State is in the files, so nothing is lost.
+- **Topic change:** suggest `/clear`. Old context is dead weight.
+- **Long task that cannot be closed yet:** at about half of the context window, update "Resume here", then suggest `/compact` and say what to keep (spec, decisions, next step).
+- **Big outputs** (logs, test runs, large diffs): read only what you need, or have a subagent return a short summary.
+- Never suggest `/clear` or `/compact` while "Resume here" is out of date.
+
 ## Commands
 - Checks: `<npm run typecheck && npm run lint && npm test>`
 - Build: `<npm run build>`

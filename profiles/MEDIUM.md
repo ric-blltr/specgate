@@ -8,3 +8,4 @@ For people who do not program but want to spend less, or for medium features wit
 - `final-reviewer` always, one round.
 - Tests before code, green CI, `/specgate:smoke-checklist`.
 - The savings come from step review, the most expensive item in HIGH.
+- Suggest `/clear` after each finished feature (state is in the files), and see "Context hygiene" in `CLAUDE.md`.

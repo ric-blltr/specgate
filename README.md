@@ -123,6 +123,10 @@ Subagents are used heavily, but **one at a time**, not in parallel. That is what
 
 **What the human really reviews:** the spec, the plan, the list of decisions taken on their behalf, and the app in hands-on testing. Reviewers and CI review the code. For someone who does not program, that is the right split.
 
+## Keeping long sessions cheap
+
+Every message rereads the whole context, so long sessions cost more. Because state lives in files, `/clear` after `end-session` loses nothing, and it is safer than `/compact`, which summarises and can drop details. The template's `CLAUDE.md` has a "Context hygiene" section: Claude **suggests** `/clear` after a finished task or a topic change, and `/compact` mid-task (after updating "Resume here"). Claude cannot run these commands itself. Each one also resets the prompt cache once, so do not use them after tiny tasks. Savings depend on your usage; they are not measured here.
+
 ## What is in this repository
 
 ```

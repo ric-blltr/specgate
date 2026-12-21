@@ -19,6 +19,7 @@ This is the most important piece of the workflow: continuity between sessions de
 5. If a plan ledger exists (`.superpowers/sdd/<plan>/progress.md`), update it. Delete it when the work is finished.
 6. If the database needs changes, check they are in `docs/runbooks.md` and tell the human: they run them.
 7. Close with a short summary: done, to do, what is the human's call.
+8. End with: "State saved. If you are starting a different task or topic, this is a good moment for `/clear`." (You cannot run it yourself.)
 
 ## Rules
 
