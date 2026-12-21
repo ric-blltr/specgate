@@ -117,6 +117,8 @@ Subagents are used heavily, but **one at a time**, not in parallel. That is what
 | Git history | What was really saved |
 | `docs/<section>.md` and `docs/runbooks.md` | How each part works and the database procedures |
 
+**Nothing important lives in chat or in the model's memory.** Decisions, state and procedures are written into the project's files and the git history. Chat history can be lost, a model can be swapped or upgraded, and a new session starts empty: the files are the only memory you rely on.
+
 **The limit:** it works only while the files are up to date. That is why the `end-session` skill is the most important piece: without it, the next session restarts from stale information.
 
 **What the human really reviews:** the spec, the plan, the list of decisions taken on their behalf, and the app in hands-on testing. Reviewers and CI review the code. For someone who does not program, that is the right split.
