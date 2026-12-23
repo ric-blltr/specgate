@@ -2,7 +2,14 @@
 
 **Spec-driven development with review gates and file-based memory, for [Claude Code](https://docs.claude.com/en/docs/claude-code).**
 
-A way of building software with an AI for the **client who does not program**: you decide *what* is needed and *why*; the AI designs, writes and gets itself reviewed. Every step leaves a written trace, and irreversible actions stay with a human.
+A way of building software with coding agents **without trusting their output blindly**. You own the goals, the constraints and the decisions; agents write the code one step at a time, tests first; separate reviewers check it against the spec. Every step leaves a written trace, and irreversible actions stay with a human.
+
+I am a developer, and this method grew out of my own daily work with Claude Code: each piece answers a need I ran into while using it, and I keep refining it.
+
+**Who it is for**
+
+- **Developers** who want agents to work on whole features, with the architecture, the review and the release under their control. You choose how much code you review yourself.
+- **People who do not program** but need software built with care. The reviewers and CI cover the code; you approve the spec, the plan and the result.
 
 It ships as a Claude Code plugin, a project template, and **three cost profiles** (HIGH, MEDIUM, LOW) so you can trade review depth for tokens.
 
@@ -15,7 +22,7 @@ It ships as a Claude Code plugin, a project template, and **three cost profiles*
 3. **The project remembers for you.** Rules, state, log, guides and procedures live in files. Any new session restarts from them.
 4. **Irreversible actions need your explicit yes.** Database changes are written down and run by you; Claude merges into the main branch only after your yes; the final Redeploy is yours. After each release an automatic check verifies the site.
 
-> You are the client; Claude is the analyst, the developer and the reviewer. Everything goes through written documents, so you can check and resume at any time.
+> You decide and approve; Claude analyses, writes and reviews. Everything goes through written documents, so you can check and resume at any time.
 
 ## Quick start
 
@@ -53,9 +60,9 @@ A profile is **a short block of text in your project's `CLAUDE.md`**. Claude rer
 | Fit for non-programmers | Yes | Yes | **No** |
 | Token cost (rough) | 1× | about half | about a quarter |
 
-- **HIGH:** you do not program, or a mistake is expensive.
-- **MEDIUM:** you do not program but want to spend less. The plan marks each step `risk: high | low`; only risky steps get a step reviewer.
-- **LOW:** you can read code. You review each step's diff yourself; Claude stops after every step.
+- **HIGH:** a mistake is expensive (money, personal data, security), or nobody on your side reads the code.
+- **MEDIUM:** everyday features, with review focused on the risky parts. The plan marks each step `risk: high | low`; only risky steps get a step reviewer.
+- **LOW:** you are a developer and want to be the reviewer. You review each step's diff yourself; Claude stops after every step.
 
 To switch, replace the profile block in `CLAUDE.md`. Full comparison: [`profiles/COMPARISON.md`](profiles/COMPARISON.md). Cost ratios are estimates, not measurements.
 
@@ -127,7 +134,7 @@ Subagents are used heavily, but **one at a time**, not in parallel. That is what
 
 **The limit:** it works only while the files are up to date. That is why the `end-session` skill is the most important piece: without it, the next session restarts from stale information.
 
-**What the human really reviews:** the spec, the plan, the list of decisions taken on their behalf, and the app in hands-on testing. Reviewers and CI review the code. For someone who does not program, that is the right split.
+**What the human really reviews:** the spec, the plan, the list of decisions taken on their behalf, and the app in hands-on testing. Reviewers and CI review the code. A developer can also read each step's diff, and in the LOW profile this replaces the reviewers.
 
 ## Keeping long sessions cheap
 
@@ -154,7 +161,8 @@ Parts tied to a specific stack (framework, database, hosting) are placeholders t
 | --- | --- |
 | Precision | High: every step is checked and decisions are written down |
 | Resuming work | High, as long as `end-session` is followed |
-| Fit for non-programmers | High, it is the main strength |
+| Fit for developers | High: you keep control of architecture and review, and choose the depth with the profile |
+| Fit for non-programmers | High with HIGH or MEDIUM; LOW needs someone who reads code |
 | Token cost | High in the HIGH profile: right for medium and large features, too much for tweaks |
 | Versatility | Medium: the method is general, the operational scripts are tied to a stack |
 | Maintenance | To budget for: Claude Code and Superpowers change often |
