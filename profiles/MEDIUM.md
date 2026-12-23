@@ -1,6 +1,6 @@
 ## MEDIUM profile — review only risky steps, medium token cost
 
-For people who do not program but want to spend less, or for medium features with few delicate parts.
+For everyday features with a few delicate parts, when you want to spend less: it suits non-programmers and developers alike.
 
 - A single context writes the code (no author subagent per step), unless a step is large.
 - **Step review only on risky steps:** database, permissions and authentication, money or calculations, code used by everything else. CI covers the others.
